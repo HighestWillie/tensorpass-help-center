@@ -1,0 +1,22 @@
+{
+  "name": "help-center-assistant-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A small help-center assistant built with @tensorpass/aiconnect. The visitor's own AI account answers questions using the site's tools.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tensorpass/aiconnect": "^0.1.22"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "license": "Apache-2.0",
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}
