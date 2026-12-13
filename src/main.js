@@ -14,14 +14,17 @@ finishSignIn();
 const ARTICLES = [
   {
     title: 'Refunds',
+    keywords: ['refund', 'return', 'money', 'back'],
     text: 'You can request a refund within 30 days if the item is unused. Open Orders, choose the order, then Request refund.'
   },
   {
     title: 'Shipping',
+    keywords: ['shipping', 'delivery', 'deliver', 'tracking', 'track', 'arrive'],
     text: 'Standard shipping takes 3 to 7 business days. You get a tracking link by email once the order ships.'
   },
   {
     title: 'Account help',
+    keywords: ['account', 'password', 'reset', 'login', 'forgot'],
     text: 'To reset your password, choose Forgot password on the sign in page. A reset link is emailed within a few minutes.'
   },
 ];
@@ -105,8 +108,11 @@ const tools = {
           .split(/\W+/)
           .map(normalizeWord);
 
+        // Extra search words (synonyms) that people may use for this topic.
+        const keywordWords = (article.keywords || []).map(normalizeWord);
+
         const score = words.reduce((total, word) => {
-          if (titleWords.includes(word)) return total + 3;
+          if (titleWords.includes(word) || keywordWords.includes(word)) return total + 3;
           if (bodyWords.includes(word)) return total + 1;
           return total;
         }, 0);
